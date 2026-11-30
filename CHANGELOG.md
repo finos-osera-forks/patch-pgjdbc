@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 ### Changed
 
 ### Added
+- security: new `scramMaxIterations` connection property (default 100000, 0 disables) limits the SCRAM PBKDF2 iteration count accepted from the server (CVE-2026-42198)
 
 ### Fixed
 
