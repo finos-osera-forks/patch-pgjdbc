@@ -1,0 +1,22 @@
+# Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 42.3.10.1-osera-00001
+baseline: v42.3.10+patch.baseline
+fixes:
+  - cve: CVE-2026-42198
+    upstream_fix_url: https://github.com/pgjdbc/pgjdbc/commit/c9d41d1332a7426fcef19ff89f2e6b1116429143
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-42198
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-pgjdbc/commit/ad804f7
+    basis: adapted
+    artifacts:
+      - org.postgresql:postgresql
+    note: New in this release; ported onto 42.3.10; fixed at 42.3.10.1-backpatch-00001 (backpatch-pgjdbc@ad804f7).
+tests:
+  commit: 4e730d1290b7ade169ca0be51d1dd41cae24e35e
+  command: ./gradlew --no-daemon --no-build-cache -Prelease -Ps3.build.cache=false --continue :postgresql:test (the tag's Gradle 6.9.1 wrapper on Zulu 8.0.382, Central through Moderne's cache, grgit 4.0.1 mapped to Central's 4.1.1; -Dserver=localhost -Dport=55443 -Ddatabase=test -Dusername=test -Dpassword=test -DprivilegedUser=postgres)
+  runtime: OpenJDK 1.8.0_382 (Zulu 8.0.382), Gradle 6.9.1 wrapper of the repository
+  report: postgresql-42.3.10.1-osera-00001-tests.zip
+  report_sha256: b3011619f976a6628ee99fb8da5bcf427eb8ed9e332484b20236b859ee3a6eeb
+  result: pass
+  note: "6659 tests at the patch commit, 75 of them skipped by the suite, 0 failed, 0 errors. The suite ran against PostgreSQL 16 (the official postgres:16 image in Docker, port 55443), set up by the tag's own CI harness (docker/postgres-server: SSL off, XA, SCRAM, wal_level=logical, users test and postgres, hstore). The first commit after the baseline fixes the JUnit 4 argument order in upstream's 42.3.10 PostgreSQL 16 test repair (test file only), so the baseline suite runs green on that server."
